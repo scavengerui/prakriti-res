@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prakriti Multicuisine Restaurant – Nellore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#0d0d0d;--card:#1c1c1c;--gold:#c9a84c;--gold-light:#e2c97e;
+      --cream:#f5efe0;--muted:#888;--green:#4caf72;--border:#2a2a2a;--radius:14px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(13,13,13,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+    .logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);}
+    .logo span{font-style:italic;color:var(--cream);}
+    nav ul{list-style:none;display:flex;gap:32px;}
+    nav ul a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:color .2s;}
+    nav ul a:hover{color:var(--gold);}
+    .nav-wa{background:var(--green);color:#fff!important;padding:8px 18px;border-radius:50px;font-weight:500;}
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(201,168,76,.09) 0%,transparent 70%),var(--bg);}
+    .hero-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.1;margin-bottom:20px;}
+    .hero h1 em{font-style:italic;color:var(--gold);}
+    .hero p{color:var(--muted);font-size:1rem;max-width:480px;line-height:1.7;margin-bottom:40px;}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+    .btn{padding:14px 32px;border-radius:50px;font-size:.9rem;font-weight:500;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;}
+    .btn-gold{background:var(--gold);color:#0d0d0d;}
+    .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+    .btn-outline{background:transparent;color:var(--cream);border:1px solid var(--border);}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+    .badges{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;padding:36px 40px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .badge{text-align:center;}
+    .badge-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);}
+    .badge-label{font-size:.78rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+    section{padding:80px 40px;max-width:1100px;margin:0 auto;}
+    .section-label{font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:40px;line-height:1.2;}
+    .menu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+    .tab{padding:8px 20px;border-radius:50px;font-size:.85rem;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif;}
+    .tab.active,.tab:hover{background:var(--gold);color:#0d0d0d;border-color:var(--gold);}
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+    .menu-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:none;transition:transform .2s;}
+    .menu-card.visible{display:block;}
+    .menu-card:hover{transform:translateY(-3px);border-color:var(--gold);}
+    .menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+    .menu-name{font-weight:500;font-size:.95rem;color:var(--cream);}
+    .menu-price{color:var(--gold);font-weight:500;white-space:nowrap;margin-left:12px;}
+    .menu-desc{font-size:.8rem;color:var(--muted);line-height:1.5;}
+    .veg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;margin-bottom:1px;vertical-align:middle;}
+    .veg{background:var(--green);} .nonveg{background:#e05252;}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .about-text p{color:var(--muted);line-height:1.8;margin-bottom:16px;font-size:.95rem;}
+    .about-features{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+    .feature{display:flex;align-items:center;gap:12px;font-size:.9rem;}
+    .about-visual{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:40px;text-align:center;}
+    .cuisine-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;}
+    .cuisine-tag{padding:6px 16px;border-radius:50px;border:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+    .branches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+    .branch-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:border-color .2s;}
+    .branch-card:hover{border-color:var(--gold);}
+    .branch-name{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px;}
+    .branch-addr{color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:18px;}
+    .branch-links{display:flex;gap:10px;}
+    .branch-btn{flex:1;text-align:center;padding:9px 0;border-radius:8px;font-size:.8rem;text-decoration:none;font-weight:500;transition:opacity .2s;}
+    .branch-btn:hover{opacity:.8;}
+    .gmaps-btn{background:#1a73e8;color:#fff;} .wa-btn{background:#25d366;color:#fff;}
+    .map-section{padding:0 40px 80px;max-width:1100px;margin:0 auto;}
+    .map-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);height:380px;}
+    .map-wrap iframe{width:100%;height:100%;border:none;}
+    .cta-section{text-align:center;padding:80px 40px;background:linear-gradient(135deg,rgba(201,168,76,.07),transparent);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px;}
+    .cta-section p{color:var(--muted);margin-bottom:32px;font-size:.95rem;}
+    .wa-big{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:16px 36px;border-radius:50px;font-size:1rem;font-weight:500;text-decoration:none;transition:transform .2s;}
+    .wa-big:hover{transform:translateY(-2px);}
+    footer{padding:40px;text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);}
+    footer a{color:var(--gold);text-decoration:none;}
+    .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+    .fade-in.visible{opacity:1;transform:translateY(0);}
+    @media(max-width:768px){nav{padding:14px 20px;}nav ul{display:none;}section{padding:60px 20px;}.about-grid{grid-template-columns:1fr;gap:32px;}.map-section{padding:0 20px 60px;}.badges{gap:24px;padding:28px 20px;}.cta-section{padding:60px 20px;}footer{padding:28px 20px;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><img src="logo.png" alt="Prakriti Restaurant" style="height:44px;width:auto;vertical-align:middle;"></div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="https://wa.me/918613551043" target="_blank" class="nav-wa">📲 WhatsApp</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="hero-tag">Est. Nellore, Andhra Pradesh</p>
+  <h1>Where Every <em>Flavour</em><br>Finds a Home</h1>
+  <p>Authentic Indian, Chinese & Continental cuisine served with warmth and elegance — right in the heart of Nellore.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn btn-gold">Explore Menu</a>
+    <a href="#location" class="btn btn-outline">Find Us</a>
+  </div>
+</div>
+
+<div class="badges">
+  <div class="badge"><div class="badge-num">1</div><div class="badge-label">Branch in Nellore</div></div>
+  <div class="badge"><div class="badge-num">100+</div><div class="badge-label">Menu Items</div></div>
+  <div class="badge"><div class="badge-num">4.0★</div><div class="badge-label">Google Rating</div></div>
+  <div class="badge"><div class="badge-num">3</div><div class="badge-label">Cuisines</div></div>
+</div>
+
+<section id="menu">
+  <p class="section-label">What We Serve</p>
+  <h2 class="section-title fade-in">Our <em style="font-style:italic;color:var(--gold)">Menu</em></h2>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu(event,'all')">All</button>
+    <button class="tab" onclick="filterMenu(event,'indian')">Indian</button>
+    <button class="tab" onclick="filterMenu(event,'chinese')">Chinese</button>
+    <button class="tab" onclick="filterMenu(event,'continental')">Continental</button>
+    <button class="tab" onclick="filterMenu(event,'biryani')">Biryani</button>
+    <button class="tab" onclick="filterMenu(event,'starter')">Starters</button>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card visible" data-cat="biryani indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chicken Biryani</span><span class="menu-price">₹220</span></div><p class="menu-desc">Aromatic basmati rice slow-cooked with tender chicken, whole spices & saffron</p></div>
+    <div class="menu-card visible" data-cat="biryani indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Mutton Biryani</span><span class="menu-price">₹280</span></div><p class="menu-desc">Slow-cooked mutton in layered dum biryani style with fried onions</p></div>
+    <div class="menu-card visible" data-cat="biryani indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Prawns Biryani</span><span class="menu-price">₹300</span></div><p class="menu-desc">Jumbo prawns marinated in coastal masala, layered with fragrant rice</p></div>
+    <div class="menu-card visible" data-cat="biryani indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Veg Biryani</span><span class="menu-price">₹160</span></div><p class="menu-desc">Seasonal vegetables with mint, curd & whole spices in dum style</p></div>
+    <div class="menu-card visible" data-cat="starter indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chicken 65</span><span class="menu-price">₹200</span></div><p class="menu-desc">Crispy fried chicken with curry leaves, green chillies & tangy sauce</p></div>
+    <div class="menu-card visible" data-cat="starter indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chicken Lollipop</span><span class="menu-price">₹220</span></div><p class="menu-desc">Juicy chicken wings reshaped & fried to perfection, served with dip</p></div>
+    <div class="menu-card visible" data-cat="starter indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Paneer Tikka</span><span class="menu-price">₹180</span></div><p class="menu-desc">Marinated cottage cheese grilled with bell peppers & onions</p></div>
+    <div class="menu-card visible" data-cat="starter chinese"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Veg Manchurian</span><span class="menu-price">₹150</span></div><p class="menu-desc">Crispy vegetable balls in tangy Indo-Chinese gravy sauce</p></div>
+    <div class="menu-card visible" data-cat="starter chinese"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chilli Chicken Dry</span><span class="menu-price">₹210</span></div><p class="menu-desc">Crispy chicken tossed in fiery garlic-chilli sauce with bell peppers</p></div>
+    <div class="menu-card visible" data-cat="indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Butter Chicken</span><span class="menu-price">₹240</span></div><p class="menu-desc">Tender chicken in rich creamy tomato-butter gravy, best with naan</p></div>
+    <div class="menu-card visible" data-cat="indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chicken Roti</span><span class="menu-price">₹60</span></div><p class="menu-desc">Soft whole wheat roti served with spiced chicken curry</p></div>
+    <div class="menu-card visible" data-cat="indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Dal Makhani</span><span class="menu-price">₹160</span></div><p class="menu-desc">Slow-cooked black lentils in buttery tomato gravy, a true classic</p></div>
+    <div class="menu-card visible" data-cat="indian"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Paneer Butter Masala</span><span class="menu-price">₹190</span></div><p class="menu-desc">Soft paneer in velvety tomato cashew gravy, mildly spiced</p></div>
+    <div class="menu-card visible" data-cat="chinese"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chicken Fried Rice</span><span class="menu-price">₹180</span></div><p class="menu-desc">Wok-tossed rice with shredded chicken, eggs & crispy vegetables</p></div>
+    <div class="menu-card visible" data-cat="chinese"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Chicken Noodles</span><span class="menu-price">₹170</span></div><p class="menu-desc">Hakka noodles stir-fried with chicken strips, soy sauce & greens</p></div>
+    <div class="menu-card visible" data-cat="chinese"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Veg Fried Rice</span><span class="menu-price">₹140</span></div><p class="menu-desc">High-flame wok rice with seasonal veggies, garlic & soy</p></div>
+    <div class="menu-card visible" data-cat="continental"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot nonveg"></span>Grilled Chicken Steak</span><span class="menu-price">₹320</span></div><p class="menu-desc">Herb-marinated chicken breast, grilled to perfection with sides</p></div>
+    <div class="menu-card visible" data-cat="continental"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Mushroom Soup</span><span class="menu-price">₹120</span></div><p class="menu-desc">Creamy blended mushroom soup with herbs & garlic croutons</p></div>
+    <div class="menu-card visible" data-cat="continental"><div class="menu-card-top"><span class="menu-name"><span class="veg-dot veg"></span>Pasta Arrabiata</span><span class="menu-price">₹180</span></div><p class="menu-desc">Penne in spicy tomato sauce with fresh basil & parmesan</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Taste of <em style="font-style:italic;color:var(--gold)">Everything</em></h2>
+      <p>Prakriti Multicuisine Restaurant has been a beloved dining destination in Nellore, bringing together Indian, Chinese, and Continental cuisine under one roof.</p>
+      <p>Located in the heart of Nellore, we pride ourselves on cozy ambiance, attentive service, and food that feels like home — no matter what you're craving.</p>
+      <div class="about-features">
+        <div class="feature"><span>🍽️</span> Dine-in & Takeaway available</div>
+        <div class="feature"><span>📍</span> Central location in Nellore</div>
+        <div class="feature"><span>👨‍👩‍👧</span> Perfect for families & friends</div>
+        <div class="feature"><span>⭐</span> 4.0 rated on Google</div>
+      </div>
+    </div>
+    <div class="about-visual fade-in">
+      <p style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px;">We serve</p>
+      <p style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-style:italic;">3 Cuisines</p>
+      <div class="cuisine-tags">
+        <span class="cuisine-tag">🇮🇳 Indian</span>
+        <span class="cuisine-tag">🥢 Chinese</span>
+        <span class="cuisine-tag">🌍 Continental</span>
+        <span class="cuisine-tag">🍛 Biryani</span>
+        <span class="cuisine-tag">🔥 Starters</span>
+        <span class="cuisine-tag">🥗 Veg & Non-Veg</span>
+      </div>
+      <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);">
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:4px;">Also available on</p>
+        <div style="display:flex; justify-content:center; gap:20px; margin-top:12px;">
+          <a href="http://zoma.to/r/19722615" target="_blank" style="display:block; width:52px; height:52px; border-radius:12px; overflow:hidden; transition:transform .2s; box-shadow:0 4px 12px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+            <img src="zomato.png" alt="Zomato" style="width:100%; height:100%; object-fit:cover; transform:scale(1.2); display:block;">
+          </a>
+          <a href="https://www.swiggy.com/city/nellore/prakriti-multicuisine-restaurant-magunta-layout-rest384143" target="_blank" style="display:block; width:52px; height:52px; border-radius:12px; overflow:hidden; transition:transform .2s; box-shadow:0 4px 12px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+            <img src="swiggy.png" alt="Swiggy" style="width:100%; height:100%; object-fit:cover; transform:scale(1.2); display:block;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <p class="section-label">Find Us</p>
+  <h2 class="section-title fade-in">Our <em style="font-style:italic;color:var(--gold)">Location</em></h2>
+  <div class="branches-grid">
+    <div class="branch-card fade-in">
+      <div class="branch-name">Magunta Layout</div>
+      <p class="branch-addr">Kings Court Avenue Road,<br>Opp. Kings Court Guest Inn,<br>Magunta Layout, Nellore – 524003</p>
+      <div class="branch-links">
+        <a href="https://maps.app.goo.gl/BqJHAVf34XRgB895A" target="_blank" class="branch-btn gmaps-btn">📍 Maps</a>
+        <a href="https://wa.me/918613551043?text=Hi+Prakriti+Restaurant!" target="_blank" class="branch-btn wa-btn">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="map-section">
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3877.4!2d79.9752994!3d14.4349542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4cf3936c264db1:0xfce71e8e86e3fe7b!2sPrakriti+Multicuisine+Restaurant!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>Ready to Order or Have a Question?</h2>
+  <p>Reach us instantly on WhatsApp — reservations, bulk orders, or quick queries.</p>
+  <a href="https://wa.me/918613551043?text=Hi+Prakriti+Restaurant!+I'd+like+to+know+more." target="_blank" class="wa-big">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Chat on WhatsApp
+  </a>
+</div>
+
+<footer>
+  <p style="margin-bottom:8px;font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream)">Prakriti Multicuisine Restaurant</p>
+  <p>Nellore, Andhra Pradesh &nbsp;·&nbsp; <a href="https://www.instagram.com/prakriti_inn/" target="_blank">Instagram</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/prakritidineinn/" target="_blank">Facebook</a></p>
+  <p style="margin-top:12px;font-size:.72rem;">© 2025 Prakriti Restaurant. All rights reserved.</p>
+</footer>
+
+<script>
+  function filterMenu(e,cat){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    e.target.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card=>{
+      card.classList.toggle('visible', cat==='all' || card.dataset.cat.includes(cat));
+    });
+  }
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
